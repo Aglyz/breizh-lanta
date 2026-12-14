@@ -27,10 +27,10 @@ function Signup() {
   }
  
   return (
-    <main className="container auth-page">
-      <h1 className="h3 mb-4">Créer un compte admin</h1>
+    <main className="container d-flex flex-column my-5 auth-page">
+      <h1 className="text-center mb-3">Créer un compte admin</h1>
       {error && <div className="alert alert-danger" role="alert">{error}</div>}
-      <form onSubmit={handleSubmit}>
+      <form className="card p-4" onSubmit={handleSubmit}>
         <div className="mb-3">
           <label htmlFor="email" className="form-label">Adresse e-mail</label>
           <input id="email" type="email" className="form-control" autoComplete="username"
