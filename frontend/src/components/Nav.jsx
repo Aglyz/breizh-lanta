@@ -20,7 +20,7 @@ function Nav() {
           <div className="parallelogram blue"></div>
         </section>
         {/* Connecté → /admin ; sinon /admin redirige vers /admin/login */}
-        <Link to="/admin" aria-label="Espace admin" style={{ color: 'inherit' }}>
+        <Link to="/admin" aria-label="Espace admin" className="d-flex" style={{ color: 'inherit' }}>
           <UserIcon id="user-icon" size={44} weight="fill" />
         </Link>
       </div>

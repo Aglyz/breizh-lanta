@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext.jsx'
-import './Auth.css'
+import './Login.css'
 
 function Login() {
   const { login } = useAuth()
@@ -28,11 +28,11 @@ function Login() {
   }
 
   return (
-    <main className="container auth-page">
-      <h1 className="h3 mb-4">Connexion admin</h1>
+    <main className="container d-flex flex-column my-5 auth-page">
+      <h1 className="text-center mb-3">Connexion admin</h1>
       {created && <div className="alert alert-success">Compte créé. Connecte-toi.</div>}
       {error && <div className="alert alert-danger" role="alert">{error}</div>}
-      <form onSubmit={handleSubmit}>
+      <form className="card p-4" onSubmit={handleSubmit}>
         <div className="mb-3">
           <label htmlFor="email" className="form-label">Adresse e-mail</label>
           <input id="email" type="email" className="form-control" autoComplete="username"
