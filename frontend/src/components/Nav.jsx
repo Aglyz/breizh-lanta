@@ -1,13 +1,16 @@
+import { Link } from "react-router-dom";
 import { UserIcon } from "@phosphor-icons/react";
 import './Nav.css'
-
+ 
 import logo from '../assets/logo-breizh-lanta.svg'
-
+ 
 function Nav() {
   return (
     <nav id="nav-lanta" className="navbar sticky-top">
       <div className="container">
-        <img src={logo} width="96" height="96" alt="logo"/>
+        <Link to="/">
+          <img src={logo} width="96" height="96" alt="Breizh Lanta - accueil"/>
+        </Link>
         <section className="parallelogram-container ms-auto me-4">
           <div className="parallelogram red"></div>
           <div className="parallelogram pink"></div>
@@ -16,10 +19,14 @@ function Nav() {
           <div className="parallelogram purple"></div>
           <div className="parallelogram blue"></div>
         </section>
-        <UserIcon id="user-icon" size={44} weight="fill" />
+        {/* Connecté → /admin ; sinon /admin redirige vers /admin/login */}
+        <Link to="/admin" aria-label="Espace admin" style={{ color: 'inherit' }}>
+          <UserIcon id="user-icon" size={44} weight="fill" />
+        </Link>
       </div>
     </nav>
   )
 }
-
+ 
 export default Nav
+ 

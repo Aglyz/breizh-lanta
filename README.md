@@ -46,3 +46,11 @@ http://localhost:8080
 ```http
 http://localhost:8080/api/health
 ```
+
+## Administration
+
+Set a random, private `ADMIN_SIGNUP_CODE` in the root `.env` before running
+`docker compose up -d --build`. Leave it blank to disable new registrations.
+Use `http://localhost:8080/admin/register` to create an account, then sign in
+at `/admin/login`. Sessions expire after seven days or when you sign out.
+Set `COOKIE_SECURE=true` when serving the app over HTTPS.

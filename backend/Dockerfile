@@ -4,11 +4,9 @@ ENV NODE_ENV=production
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
-RUN npm install express mysql2 dotenv helmet
-RUN npm ci --omit=dev
+RUN npm install --omit=dev
 
-COPY server.js ./
+COPY server.js auth.js admins.sql ./
 
 USER node
 

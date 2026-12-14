@@ -2,7 +2,16 @@
     "name": "node",
     "version": "1.0.0",
     "description": "",
-    "main": "index.js",
+    "main": "server.js",
+    "dependencies": {
+        "bcryptjs": "^3.0.2",
+        "cookie-parser": "^1.4.7",
+        "dotenv": "^18.0.0",
+        "express": "^5.1.0",
+        "express-rate-limit": "^8.0.0",
+        "helmet": "^9.0.0",
+        "mysql2": "^3.26.6"
+    },
     "scripts": {
         "dev": "nodemon server.js",
         "start": "node server.js"
