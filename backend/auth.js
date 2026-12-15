@@ -87,15 +87,23 @@ module.exports = function authRouter(pool) {
     res.clearCookie(COOKIE, cookieOptions).json({ ok: true })
   })
 
-  router.get('/me', async (req, res) => {
+  async function currentAdmin(req) {
     const token = req.cookies[COOKIE]
-    if (typeof token !== 'string') return res.json(null)
+    if (typeof token !== 'string') return null
     const [rows] = await pool.execute(
       'SELECT id, email FROM admins JOIN admin_sessions ON admins.id = admin_id WHERE token_hash = ? AND expires_at > NOW()',
       [digest(token)]
     )
-    res.json(rows[0] || null)
-  })
+    return rows[0] || null
+  }
+
+  router.get('/me', async (req, res) => res.json(await currentAdmin(req)))
+
+  router.use('/sessions', async (req, res, next) => {
+    req.admin = await currentAdmin(req)
+    if (!req.admin) return res.sendStatus(401)
+    next()
+  }, require('./sessions')(pool))
 
   return router
 }

@@ -1,0 +1,108 @@
+.team {
+    position: relative;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+    padding-right: 1rem;
+}
+
+.team-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 96px;
+    width: 96px;
+    aspect-ratio: 1/1;
+
+    border-radius: 50%;
+    background-color: var(--blanta-white);
+}
+
+.team-name {
+    font-size: 24px;
+    font-weight: 600;
+    font-family: "Montserrat", sans-serif;
+    font-style: italic;
+
+    color: var(--blanta-white);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-bg, .management-bg {
+    position: absolute;
+
+    height: calc(100% - 2rem);
+
+    margin: 1rem;
+}
+
+.team-bg {
+    width: calc(100% - 2rem);
+}
+
+.team > * {
+    z-index: 100;
+}
+
+.team > .team-bg,
+.team > .management-bg {
+    z-index: 50;
+}
+
+.team.red > .team-bg {
+    background-color: var(--blanta-red);
+}
+
+.team.pink > .team-bg {
+    background-color: var(--blanta-pink);
+}
+
+.team.yellow > .team-bg {
+    background-color: var(--blanta-yellow);
+}
+
+.team.green > .team-bg {
+    background-color: var(--blanta-green);
+}
+
+.team.purple > .team-bg {
+    background-color: var(--blanta-purple);
+}
+
+.team.blue  > .team-bg {
+    background-color: var(--blanta-blue);
+}
+
+.team-management {
+    color: var(--blanta-black);
+
+    display: flex;
+    align-items: center;
+
+    flex-direction: row;
+    height: 100%;
+}
+
+.team-management > output {
+    margin: 0;
+}
+
+.management-bg {
+    top: 0;
+    right: 0;
+    
+    width: calc(50% - 2rem);
+    
+    transform: skew(-20deg) translateX(2rem);
+    
+    background-color: var(--blanta-white);
+    border-top: 1px solid var(--blanta-black);
+    border-right: 1px solid var(--blanta-black);
+    border-bottom: 1px solid var(--blanta-black);
+}

@@ -42,6 +42,10 @@ async function start() {
   for (const statement of schema.split(";")) {
     if (statement.trim()) await pool.query(statement);
   }
+  const [teams] = await pool.query("SELECT id FROM Tribu LIMIT 1");
+  if (!teams.length) {
+    await pool.query(require("node:fs").readFileSync(__dirname + "/inserts.sql", "utf8"));
+  }
   server = app.listen(port, "0.0.0.0", () => {
   console.log(`API démarrée sur le port ${port}`);
 });

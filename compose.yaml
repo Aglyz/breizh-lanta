@@ -17,6 +17,7 @@ services:
       dockerfile: Dockerfile
     volumes:
       - mysql_socket:/var/run/mysqld:ro
+      - ./database/inserts.sql:/app/inserts.sql:ro
     environment:
       NODE_ENV: production
       PORT: 3000

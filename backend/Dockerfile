@@ -6,7 +6,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install --omit=dev
 
-COPY server.js auth.js admins.sql ./
+COPY server.js auth.js sessions.js admins.sql ./
 
 USER node
 
